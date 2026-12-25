@@ -5,6 +5,7 @@ enableRobotsTXT = true
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
 mainSections = ["posts"]
+ignoreFiles = ["/content/templates/"]
 
 [taxonomies]
   tag = "tags"

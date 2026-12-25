@@ -37,7 +37,36 @@ hugo server -D
 hugo --gc --minify
 ```
 
-## 写一篇新文章
+## 用 Obsidian 写作（推荐）
+
+仓库的 `content/` 目录本身就是一个 Obsidian vault：
+
+1. Obsidian → 打开其他仓库 → **打开文件夹作为仓库** → 选择本仓库的 `content` 文件夹
+2. 设置 → 文件与链接：
+   - **关闭**「使用 [[Wiki 链接]]」（否则图片会写成 `![[...]]`，Hugo 不认）
+   - 「内部链接类型」选 **基于当前笔记的相对路径** 或 **尽可能使用短路径**
+   - 「附件默认存放路径」选 **当前文件所在文件夹**（拖进来的图片会和文章放一起，Hugo 自动处理）
+3. （可选但推荐）社区插件安装 **Templater**，并在 Templater 设置里把「模板文件夹位置」设为 `templates`
+4. 新建文章：命令面板（`Ctrl+P`）→ **Templater: Create new note from template** → 选 **一键新建文章** → 依次填：
+   - 文章标题（中文）
+   - URL 短名（英文小写+连字符，会成为 `/posts/<短名>/`）
+   - 标签（空格分隔，可留空；建议「项目 + 版本」，如 `Passerby v0.3`）
+
+   它会自动生成 `content/posts/<短名>/index.md` 并打开，front matter（标题、日期、草稿、标签等）都填好了。
+5. 不想装插件也可以：手动在 `content/posts/` 下新建文件夹 → 在里面新建 `index.md`，粘贴 front matter（可参考 `content/templates/文章模板.md`，或用 Obsidian 核心「模板」插件插入该模板）。
+
+在 Obsidian 里改 front matter 就是改 **属性（Properties）** 面板：
+
+- `draft`：勾选 = 草稿，不发布；发布时取消勾选
+- `math`：需要数学公式时勾选（启用 KaTeX，正文用 `$...$` / `$$...$$`）
+- `tags`：标签列表
+- `title` / `date` / `description`：标题 / 发布时间 / 摘要
+
+写完先在终端 `hugo server -D` 本地预览，确认无误后在 Obsidian 里取消 `draft` 勾选并保存，然后按下面「发布」提交推送。
+
+> Obsidian 里 `{{< figure ... >}}` 短代码不会渲染成图片，属正常现象，站点上会正常显示。
+
+## 写一篇新文章（不用 Obsidian 时）
 
 1. 新建 page bundle（每篇文章一个目录，图片放在同目录）：
 
@@ -45,21 +74,21 @@ hugo --gc --minify
    hugo new content posts/<英文-slug>/index.md
    ```
 
-2. 编辑 front matter：
+2. 编辑 front matter（YAML）：
 
-   ```toml
-   +++
-   date = '2026-12-26T10:00:00+08:00'
-   draft = true
-   title = '中文标题'
-   description = '一句话摘要（列表页和搜索里显示）'
-   tags = ['项目名', 'v0.3']
-   +++
+   ```yaml
+   ---
+   title: "中文标题"
+   date: 2026-12-26T10:00:00+08:00
+   draft: true
+   description: "一句话摘要（列表页和搜索里显示）"
+   tags: ["项目名", "v0.3"]
+   math: false
+   ---
    ```
 
-   - 需要数学公式时加一行 `math = true`（KaTeX）。
-   - `draft = true` 时只有本地 `hugo server -D` 可见，push 后不会发布；确认要发布再改成 `false`。
-   - `tags` 按「项目 + 版本」写，方便以后检索。
+   - 需要数学公式时把 `math` 改成 `true`（KaTeX）。
+   - `draft: true` 时只有本地 `hugo server -D` 可见，push 后不会发布；确认要发布再改成 `false`。
 
 3. 正文就是普通 Markdown，支持标题目录（TOC）、代码高亮与复制、表格（窄屏横向滚动）。
 
@@ -98,11 +127,12 @@ hugo --gc --minify
 .
 ├── hugo.toml                     # 站点配置（语言、菜单、主题参数）
 ├── archetypes/default.md         # hugo new content 的 front matter 模板
-├── content/
+├── content/                      # Obsidian vault 根目录
 │   ├── about.md                  # 关于页
 │   ├── archives.md               # 归档页（layout: archives）
 │   ├── search.md                 # 搜索页（layout: search）
 │   ├── tags/_index.md            # 标签总览页
+│   ├── templates/                # Obsidian 模板（Hugo 构建时忽略）
 │   └── posts/<slug>/index.md     # 文章（page bundle，图片同目录）
 ├── assets/css/extended/custom.css            # 自定义样式（表格横滚）
 ├── layouts/partials/extend_head.html         # 按 math: true 加载 KaTeX
