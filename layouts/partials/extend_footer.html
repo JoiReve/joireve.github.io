@@ -1,0 +1,10 @@
+{{- if .IsPage }}
+<script src="{{ "js/medium-zoom.min.js" | relURL }}" defer></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof mediumZoom === "function") {
+      mediumZoom(".post-content img", { margin: 24, background: "rgba(0, 0, 0, 0.85)" });
+    }
+  });
+</script>
+{{- end }}
