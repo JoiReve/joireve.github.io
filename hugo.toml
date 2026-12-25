@@ -1,0 +1,67 @@
+baseURL = "https://joireve.github.io/"
+title = "Open Archive"
+theme = "PaperMod"
+enableRobotsTXT = true
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+mainSections = ["posts"]
+
+[taxonomies]
+  tag = "tags"
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+
+[languages]
+  [languages.zh-cn]
+    locale = "zh-Hans"
+    label = "简体中文"
+    weight = 1
+
+    [[languages.zh-cn.menu.main]]
+      identifier = "archives"
+      name = "归档"
+      url = "/archives/"
+      weight = 10
+
+    [[languages.zh-cn.menu.main]]
+      identifier = "tags"
+      name = "标签"
+      url = "/tags/"
+      weight = 20
+
+    [[languages.zh-cn.menu.main]]
+      identifier = "search"
+      name = "搜索"
+      url = "/search/"
+      weight = 30
+
+    [[languages.zh-cn.menu.main]]
+      identifier = "about"
+      name = "关于"
+      url = "/about/"
+      weight = 40
+
+[params]
+  env = "production"
+  description = ""
+  author = "ZeonJyu"
+  defaultTheme = "auto"
+  ShowToc = true
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  ShowWordCount = true
+  ShowShareButtons = false
+
+  [params.homeInfoParams]
+    Title = "Open Archive"
+    Content = ""
