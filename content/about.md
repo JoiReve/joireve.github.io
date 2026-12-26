@@ -18,6 +18,6 @@ url: "/about/"
 - 站点源码：[joireve.github.io](https://github.com/JoiReve/joireve.github.io)
 
 ## 联系我
-- 邮箱：`joireveyuan [at] gmail [dot] com`
+- Mail To: joireveyuan@gmail.com
 - GitHub Issue：技术问题欢迎直接开 Issue
   
