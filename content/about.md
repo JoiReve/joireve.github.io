@@ -1,6 +1,10 @@
 ---
-title: "关于"
-url: "/about/"
+title: 关于
+url: /about/
+date: 2026-12-25
+ShowReadingTime: false
+ShowWordCount: false
+hideAuthor: false
 ---
 
 ## 关于我
@@ -18,6 +22,7 @@ url: "/about/"
 - 站点源码：[joireve.github.io](https://github.com/JoiReve/joireve.github.io)
 
 ## 联系我
+
 - Mail To: joireveyuan@gmail.com
 - GitHub Issue：技术问题欢迎直接开 Issue
   
