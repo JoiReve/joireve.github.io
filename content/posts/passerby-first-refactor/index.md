@@ -1,7 +1,7 @@
 ---
 title: "Passerby 的第一次重构"
 date: "2026-12-27T01:30:48+08:00"
-draft: true
+draft: false
 description: "记录 Passerby v0.2.4 的代码结构问题与第一次重构方向：解耦 OpenCV 类型、拆分引擎与后处理。"
 tags:
   - 项目
