@@ -4,6 +4,7 @@ theme = "PaperMod"
 enableRobotsTXT = true
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
+enableGitInfo = true
 mainSections = ["posts"]
 ignoreFiles = ["/content/templates/"]
 
@@ -19,6 +20,9 @@ ignoreFiles = ["/content/templates/"]
 [markup]
   [markup.highlight]
     noClasses = false
+
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date"]
 
 [languages]
   [languages.zh-cn]

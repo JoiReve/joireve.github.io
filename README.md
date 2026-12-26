@@ -1,6 +1,6 @@
 # Open Archive
 
-公开的个人学习档案：记录正在学习、练习和做的内容，给未来的自己回看。
+公开的个人学习档案：关键词是“记录”，记录
 
 - 站点地址：<https://joireve.github.io/>
 - 技术栈：Hugo（extended）+ [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题 + GitHub Actions → GitHub Pages
@@ -61,6 +61,9 @@ hugo --gc --minify
 - `math`：需要数学公式时勾选（启用 KaTeX，正文用 `$...$` / `$$...$$`）
 - `tags`：标签列表
 - `title` / `date` / `description`：标题 / 发布时间 / 摘要
+- `lastmod`：可选，手动指定最后更改时间；不写时按 git 提交时间自动计算
+
+文章的**最后更改时间**不用手动维护：Hugo 会按 git 提交记录自动计算（`enableGitInfo = true`，部署时完整拉取历史），文章页日期旁会显示「更新于 2026年12月27日」（和发布时间同一天时不显示）。如果某篇想手动指定，在 front matter 加 `lastmod: 2026-12-27` 即可，优先于自动值。
 
 写完先在终端 `hugo server -D` 本地预览，确认无误后在 Obsidian 里取消 `draft` 勾选并保存，然后按下面「发布」提交推送。
 
@@ -137,6 +140,7 @@ hugo --gc --minify
 ├── assets/css/extended/custom.css            # 自定义样式（表格横滚）
 ├── layouts/partials/extend_head.html         # 按 math: true 加载 KaTeX
 ├── layouts/partials/extend_footer.html       # 图片点击放大（medium-zoom）
+├── layouts/partials/post_meta.html           # 文章信息栏（增加「更新于」显示）
 ├── i18n/zh-cn.yaml               # 中文界面文案（覆盖主题 zh.yaml）
 ├── static/
 │   ├── js/medium-zoom.min.js     # 图片放大库
