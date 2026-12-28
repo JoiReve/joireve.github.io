@@ -1,6 +1,6 @@
 # Open Archive
 
-公开的个人学习档案：关键词是“记录”，记录
+公开的个人学习档案：只有一个关键词是“记录”
 
 - 站点地址：<https://joireve.github.io/>
 - 技术栈：Hugo（extended）+ [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题 + GitHub Actions → GitHub Pages
