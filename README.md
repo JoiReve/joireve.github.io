@@ -26,10 +26,10 @@ hugo version
 ## 本地预览
 
 ```bash
-hugo server -D
+hugo server -D --baseURL http://localhost:1313/ --renderToMemory
 ```
 
-打开 <http://localhost:1313/>。`-D` 表示同时显示 `draft: true` 的草稿。
+打开 <http://localhost:1313/>。`-D` 表示同时显示 `draft: true` 的草稿；`--baseURL` 让站内链接指向本地而不是线上（不写的话点导航会跳到 GitHub Pages）；`--renderToMemory` 让预览只渲染在内存里，避免 `hugo --gc --minify` 写 `public/` 时把预览页面覆盖成线上链接。
 
 构建自检（输出到 `public/`，已被 git 忽略）：
 
@@ -84,7 +84,7 @@ hugo --gc --minify
    title: "中文标题"
    date: 2026-12-26T10:00:00+08:00
    draft: true
-   description: "一句话摘要（列表页和搜索里显示）"
+   description: "一句话摘要"
    tags: ["项目名", "v0.3"]
    math: false
    ---
@@ -132,15 +132,19 @@ hugo --gc --minify
 ├── archetypes/default.md         # hugo new content 的 front matter 模板
 ├── content/                      # Obsidian vault 根目录
 │   ├── about.md                  # 关于页
-│   ├── archives.md               # 归档页（layout: archives）
-│   ├── search.md                 # 搜索页（layout: search）
+│   ├── timeline.md               # 时间轴页（layout: timeline）
 │   ├── tags/_index.md            # 标签总览页
 │   ├── templates/                # Obsidian 模板（Hugo 构建时忽略）
 │   └── posts/<slug>/index.md     # 文章（page bundle，图片同目录）
-├── assets/css/extended/custom.css            # 自定义样式（表格横滚）
-├── layouts/partials/extend_head.html         # 按 math: true 加载 KaTeX
-├── layouts/partials/extend_footer.html       # 图片点击放大（medium-zoom）
-├── layouts/partials/post_meta.html           # 文章信息栏（增加「更新于」显示）
+├── assets/css/extended/custom.css            # 自定义样式（表格横滚、时间线、首页列表、404）
+├── layouts/
+│   ├── index.html                # 首页：标题 + 最近更新
+│   ├── timeline.html             # 时间轴页：纵向箭头 + 日期
+│   ├── 404.html                  # 中文 404 页
+│   └── partials/
+│       ├── extend_head.html      # 按 math: true 加载 KaTeX
+│       ├── extend_footer.html    # 图片点击放大（medium-zoom）
+│       └── post_meta.html        # 文章信息栏（增加「更新于」显示）
 ├── i18n/zh-cn.yaml               # 中文界面文案（覆盖主题 zh.yaml）
 ├── static/
 │   ├── js/medium-zoom.min.js     # 图片放大库
