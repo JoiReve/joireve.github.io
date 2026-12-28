@@ -14,9 +14,6 @@ ignoreFiles = ["/content/templates/"]
 [pagination]
   pagerSize = 10
 
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
-
 [markup]
   [markup.highlight]
     noClasses = false
@@ -31,28 +28,25 @@ ignoreFiles = ["/content/templates/"]
     weight = 1
 
     [[languages.zh-cn.menu.main]]
-      identifier = "archives"
-      name = "归档"
-      url = "/archives/"
+      identifier = "timeline"
+      name = "时间轴"
+      url = "/timeline/"
       weight = 10
+      pre = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'''
 
     [[languages.zh-cn.menu.main]]
       identifier = "tags"
       name = "标签"
       url = "/tags/"
       weight = 20
-
-    [[languages.zh-cn.menu.main]]
-      identifier = "search"
-      name = "搜索"
-      url = "/search/"
-      weight = 30
+      pre = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'''
 
     [[languages.zh-cn.menu.main]]
       identifier = "about"
       name = "关于"
       url = "/about/"
-      weight = 40
+      weight = 30
+      pre = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'''
 
 [params]
   env = "production"
@@ -60,13 +54,9 @@ ignoreFiles = ["/content/templates/"]
   author = "ZeonJyu"
   defaultTheme = "auto"
   ShowToc = true
-  ShowReadingTime = true
+  ShowReadingTime = false
   ShowCodeCopyButtons = true
   ShowBreadCrumbs = true
   ShowPostNavLinks = true
   ShowWordCount = true
   ShowShareButtons = false
-
-  [params.homeInfoParams]
-    Title = "Open Archive"
-    Content = ""
