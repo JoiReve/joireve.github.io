@@ -1,0 +1,30 @@
+{{- define "main" }}
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $posts = where $posts "Params.hiddenInHomeList" "!=" true }}
+{{- $posts = $posts.ByDate.Reverse }}
+{{- $recent := first 5 $posts }}
+
+<div class="home-page">
+  <h1 class="home-title">{{ site.Title }}</h1>
+
+  {{- with $recent }}
+  <section class="home-recent" aria-labelledby="home-recent-title">
+    <h2 class="home-recent-title" id="home-recent-title">最近更新</h2>
+    <ul class="home-recent-card">
+      {{- range . }}
+      <li>
+        <a class="home-recent-link" href="{{ .RelPermalink }}">
+          <span class="home-recent-post">{{ .Title }}</span>
+          <time class="home-recent-date" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- else }}
+  <p class="timeline-empty">还没有文章。</p>
+  {{- end }}
+</div>
+
+{{- end }}
