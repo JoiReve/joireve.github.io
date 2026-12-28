@@ -8,8 +8,8 @@ tags:
 math: false
 ---
 
-> 以项目中 `assets/VideoSample.mp4` 的第 0 帧为例（`id = 0`，1280×720，3 通道 BGR）
-> 模型是 YOLOv8n (ONNX)，输入 `1×3×640×640`，输出 `1×84×8400`
+> 以项目中 `assets/VideoSample.mp4` 的第 0 帧为例（`id = 0`，1280×720，3 通道 BGR）；
+> 模型是 YOLOv8n (ONNX)，输入 `1×3×640×640`，输出 `1×84×8400`；
 > 默认参数如下：`target_class_id = 0`（person）、`conf_threshold = 0.5`、`iou_threshold = 0.45`。
 >
 > 这一帧最后留在 `tests/golden/VideoSample_auto.csv` 里的结果就是这 5 行：
