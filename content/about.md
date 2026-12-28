@@ -5,6 +5,8 @@ date: 2026-12-25
 ShowReadingTime: false
 ShowWordCount: false
 hideAuthor: false
+hiddenInRss: true
+searchHidden: true
 ---
 
 ## 关于我
