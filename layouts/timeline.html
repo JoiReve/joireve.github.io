@@ -1,0 +1,28 @@
+{{- define "main" }}
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $posts = where $posts "Params.hiddenInHomeList" "!=" true }}
+{{- $posts = $posts.ByDate.Reverse }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+{{- if $posts }}
+<div class="timeline-card">
+  <ol class="timeline">
+    {{- range $posts }}
+    <li class="timeline-item">
+      <a class="timeline-link" href="{{ .RelPermalink }}">
+        <span class="timeline-title">{{ .Title }}</span>
+        <time class="timeline-date" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{- else }}
+<p class="timeline-empty">还没有文章。</p>
+{{- end }}
+
+{{- end }}
