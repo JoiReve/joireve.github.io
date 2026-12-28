@@ -1,0 +1,12 @@
+{{- define "main" }}
+
+<div class="error-page">
+  <div class="error-code">404</div>
+  <p>这里什么都没有——页面可能已被移走，或者从未存在。</p>
+  <div class="error-links">
+    <a href="{{ site.Home.RelPermalink }}">回到首页</a>
+    <a href="{{ "timeline/" | relURL }}">时间轴</a>
+  </div>
+</div>
+
+{{- end }}
