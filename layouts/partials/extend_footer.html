@@ -8,3 +8,10 @@
   });
 </script>
 {{- end }}
+
+{{- if and .IsPage (eq .Section "posts") }}
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
+{{- end }}
+
+{{- $interactions := resources.Get "js/interactions.js" | resources.Minify | resources.Fingerprint }}
+<script defer src="{{ $interactions.RelPermalink }}" integrity="{{ $interactions.Data.Integrity }}" crossorigin="anonymous"></script>
