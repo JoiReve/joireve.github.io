@@ -136,10 +136,13 @@ hugo --gc --minify
 │   ├── tags/_index.md            # 标签总览页
 │   ├── templates/                # Obsidian 模板（Hugo 构建时忽略）
 │   └── posts/<slug>/index.md     # 文章（page bundle，图片同目录）
-├── assets/css/extended/custom.css            # 自定义样式（表格横滚、时间线、首页列表、404）
+├── assets/css/extended/
+│   ├── custom.css                # 自定义样式（表格横滚、时间线、首页列表、404、交互）
+│   └── code-light.css            # 亮色主题的代码块配色（米白底 GitHub 风格）
+├── assets/js/interactions.js     # 交互脚本（时间轴滚动/提示、阅读进度、TOC 高亮）
 ├── layouts/
 │   ├── index.html                # 首页：标题 + 最近更新
-│   ├── timeline.html             # 时间轴页：纵向箭头 + 日期
+│   ├── timeline.html             # 时间轴页：横向时间轴 + 日期
 │   ├── 404.html                  # 中文 404 页
 │   └── partials/
 │       ├── extend_head.html      # 按 math: true 加载 KaTeX
