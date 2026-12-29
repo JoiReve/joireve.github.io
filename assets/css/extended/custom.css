@@ -19,117 +19,242 @@
   border: 0;
 }
 
-/* Homepage: vertical timeline (newest first, arrow pointing down) */
-.timeline-card {
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 24px 20px 24px;
+/* Timeline page: full-width horizontal time axis (oldest left -> newest right), no card */
+.timeline-full {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
 }
 
-.timeline {
+body:has(.timeline-full) {
+  overflow-x: hidden;
+}
+
+.timeline-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.timeline-scroll:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.htimeline {
   position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 0 48px 8px 32px;
   list-style: none;
-  margin: 0;
-  padding: 0 0 0 30px;
 }
 
-/* the vertical line */
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 4px;
-  bottom: 4px;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--tertiary);
-}
-
-/* the arrowhead at the bottom of the line */
-.timeline::after {
+/* horizontal line (starts a little before the first node) */
+.htimeline::before {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -4px;
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 9px solid var(--tertiary);
+  right: 14px;
+  top: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tertiary);
+  transform-origin: left center;
+  animation: htimeline-line 0.55s ease-out both;
 }
 
-.timeline-item {
-  position: relative;
-}
-
-/* node on the line */
-.timeline-item::before {
+/* arrowhead pointing right (toward newer posts) */
+.htimeline::after {
   content: "";
   position: absolute;
-  left: -30px;
-  top: 50%;
+  right: 5px;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 9px solid var(--tertiary);
+  animation: htimeline-arrow 0.2s ease-out 0.45s both;
+}
+
+.htimeline-group {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 160px;
+  max-width: 240px;
+  padding-top: 34px;
+  animation: htimeline-in 0.35s ease-out both;
+  animation-delay: calc(var(--i, 0) * 60ms + 100ms);
+}
+
+.htimeline-node {
+  position: absolute;
+  top: 12px;
+  left: 0;
   width: 10px;
   height: 10px;
-  transform: translateY(-50%);
+  box-sizing: border-box;
   border-radius: 50%;
   border: 2px solid var(--tertiary);
   background: var(--entry);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.timeline-item:hover::before,
-.timeline-item:focus-within::before {
+.htimeline-group:hover .htimeline-node,
+.htimeline-group:focus-within .htimeline-node {
   border-color: var(--primary);
   background: var(--primary);
+  transform: scale(1.15);
 }
 
-.timeline-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 0;
-  color: var(--primary);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.timeline-title {
-  flex: 1;
-  min-width: 0;
-}
-
-.timeline-date {
-  flex-shrink: 0;
+.htimeline-date {
+  display: block;
+  margin-bottom: 6px;
   color: var(--secondary);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-@media (max-width: 600px) {
-  .timeline-link {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
+.htimeline-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.timeline-link:hover .timeline-title,
-.timeline-link:focus-visible .timeline-title {
+.htimeline-link {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.htimeline-link:hover,
+.htimeline-link:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.timeline-link:focus-visible {
+.htimeline-link:focus-visible {
   outline: 2px solid var(--secondary);
-  outline-offset: 4px;
+  outline-offset: 2px;
   border-radius: 4px;
+}
+
+@keyframes htimeline-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes htimeline-arrow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes htimeline-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Floating summary card on timeline links */
+.timeline-tooltip {
+  position: fixed;
+  z-index: 60;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--content);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.timeline-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .timeline-empty {
   color: var(--secondary);
+}
+
+/* Mobile: vertical timeline (time flows top -> bottom) */
+@media (max-width: 640px) {
+  .timeline-full {
+    min-height: 0;
+    display: block;
+  }
+
+  .timeline-scroll {
+    overflow-x: visible;
+    overflow-y: visible;
+  }
+
+  .htimeline {
+    flex-direction: column;
+    gap: 18px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 18px 24px 14px 24px;
+  }
+
+  .htimeline::before {
+    left: 8px;
+    right: auto;
+    top: 0;
+    bottom: 16px;
+    width: 2px;
+    height: auto;
+    transform-origin: center top;
+    animation-name: htimeline-line-v;
+  }
+
+  .htimeline::after {
+    left: 4px;
+    right: auto;
+    top: auto;
+    bottom: 4px;
+    border-top: 9px solid var(--tertiary);
+    border-bottom: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+  }
+
+  .htimeline-group {
+    min-width: 0;
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .htimeline-node {
+    top: 5px;
+    left: -20px;
+  }
+}
+
+@keyframes htimeline-line-v {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 /* Home: title + recent posts */

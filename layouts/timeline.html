@@ -2,24 +2,36 @@
 
 {{- $posts := where site.RegularPages "Section" "posts" }}
 {{- $posts = where $posts "Params.hiddenInHomeList" "!=" true }}
-{{- $posts = $posts.ByDate.Reverse }}
+{{- $groups := $posts.GroupByDate "2006-01-02" }}
+{{- $groups = collections.Reverse $groups }}
 
 <header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
 </header>
 
-{{- if $posts }}
-<div class="timeline-card">
-  <ol class="timeline">
-    {{- range $posts }}
-    <li class="timeline-item">
-      <a class="timeline-link" href="{{ .RelPermalink }}">
-        <span class="timeline-title">{{ .Title }}</span>
-        <time class="timeline-date" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
-      </a>
-    </li>
-    {{- end }}
-  </ol>
+{{- if $groups }}
+<div class="timeline-full">
+  <div class="timeline-scroll" tabindex="0" aria-label="时间轴，可横向滚动">
+    <ol class="htimeline">
+      {{- range $i, $group := $groups }}
+      {{- $first := index $group.Pages 0 }}
+      <li class="htimeline-group" style="--i: {{ $i }}">
+        <span class="htimeline-node" aria-hidden="true"></span>
+        <time class="htimeline-date" datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date | time.Format (default ":date_long" site.Params.DateFormat) }}</time>
+        <ul class="htimeline-posts">
+          {{- range $group.Pages.ByDate }}
+          <li>
+            <a class="htimeline-link" href="{{ .RelPermalink }}" data-description="{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}">
+              {{- .Title -}}
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
 </div>
 {{- else }}
 <p class="timeline-empty">还没有文章。</p>
